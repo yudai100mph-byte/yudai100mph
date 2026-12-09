@@ -282,7 +282,7 @@ a.apply{display:inline-block}
   .hear{grid-template-columns:1fr}
   .hear .btn{text-align:center}
   .plan dl div{grid-template-columns:1fr}
-  .film{grid-template-columns:1fr 1fr;gap:8px}
+  .film{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
   .clip video{aspect-ratio:9/16}
   .clip:nth-child(3){grid-column:1/-1}
   .clip:nth-child(3) video{aspect-ratio:4/5}
@@ -296,6 +296,138 @@ a.apply{display:inline-block}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;font-variant-numeric:tabular-nums}
+.proof .cell{background:var(--tint);padding:18px 16px 16px}
+.proof .cell.gain{background:var(--paper);color:var(--sumi);box-shadow:inset 0 0 0 2px var(--sumi)}
+.proof .cell.gain .label{color:inherit;opacity:.7}
+.proof .v{font:800 clamp(30px,3.6vw,48px)/1 var(--f-display);margin-top:14px;letter-spacing:-.02em}
+.proof .v small{display:block;font:400 11px var(--f-mono);letter-spacing:.1em;margin-top:6px;opacity:.7}
+.proof .note{grid-column:1/-1;font-size:12px;color:var(--ink2);margin:0}
+
+
+/* ===== v2: built from the BRIDGE MEMBERSHIP service deck ===== */
+.red{color:var(--flag-red)}
+.kick{font:500 11px/1.5 var(--f-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--flag-red);margin:0 0 14px}
+.bigline{margin:0;font:900 clamp(26px,3.6vw,46px)/1.3 "Noto Sans JP",sans-serif;letter-spacing:.01em;line-break:strict;text-wrap:balance}
+.bigline em{font-style:normal;color:var(--flag-red)}
+.cap{color:var(--ink2);font-size:13px;margin:0}
+
+/* intro: text + photo */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:stretch}
+.split .ph{margin:0;min-height:360px;background:var(--tint)}
+.split .ph img{display:block;width:100%;height:100%;object-fit:cover}
+.mtitle{font:900 clamp(48px,7vw,108px)/.9 var(--f-display);letter-spacing:-.03em;text-transform:uppercase;margin:0 0 22px}
+.intro2{display:flex;flex-direction:column;justify-content:center;gap:18px;padding-block:8px}
+.intro2 .mtitle{font-size:clamp(40px,5.2vw,84px)}
+.intro2 .sub2{font:800 clamp(18px,2vw,24px)/1.5 "Noto Sans JP",sans-serif;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{border:1px solid var(--sumi);padding:6px 12px;font-size:13px;font-weight:700}
+
+/* problem */
+.prob{display:grid;grid-template-columns:minmax(0,1.1fr) auto minmax(0,1fr);gap:20px 28px;align-items:center;margin-top:28px}
+.bill{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-variant-numeric:tabular-nums}
+.bill li{display:flex;justify-content:space-between;gap:12px;background:var(--tint);padding:12px 16px;font-weight:700}
+.bill li span:last-child{color:var(--ink2);font-weight:500}
+.bill li.sum{background:none;border-top:2px solid var(--sumi);color:var(--flag-red)}
+.bill li.sum span:last-child{color:var(--flag-red);font:900 20px var(--f-display)}
+.arrow{font:900 36px/1 var(--f-display);color:var(--flag-red);text-align:center}
+.usa{border:2px solid var(--sumi);padding:22px}
+.usa h3{margin:6px 0 10px;font:900 clamp(20px,2.2vw,28px)/1.4 "Noto Sans JP",sans-serif}
+.story{margin-top:clamp(28px,4vw,44px);border-left:3px solid var(--flag-red);padding:4px 0 4px 18px;display:grid;gap:8px}
+
+/* services */
+.svhead{text-align:center;margin-bottom:clamp(28px,4vw,48px)}
+.svhead .mtitle{margin-bottom:14px}
+.svhead .bigline{font-size:clamp(22px,2.8vw,34px)}
+.svhead p.cap{margin-top:10px;font-size:14px}
+.svc .no{font:500 11px/1.5 var(--f-mono);letter-spacing:.16em;color:var(--flag-red);margin:0;text-transform:uppercase;display:block}
+
+/* cycle */
+.cycle{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cycle li{border-top:2px solid var(--sumi);padding-top:14px;min-width:0}
+.cycle li:last-child{border-top-color:var(--flag-red)}
+.cycle .st{font:500 11px var(--f-mono);letter-spacing:.16em;color:var(--flag-red)}
+.cycle b{display:block;font:900 22px/1.4 "Noto Sans JP",sans-serif;margin:6px 0 4px}
+.cycle span.d{color:var(--ink2);font-size:14px;display:block}
+.long{margin-top:20px;background:var(--sumi);color:var(--paper);padding:14px 18px;display:flex;gap:6px 16px;flex-wrap:wrap;align-items:baseline;font-weight:700}
+.long .label{opacity:.7}
+
+/* dark bands (career support, coach), as in the deck */
+.dark{background:#111;color:#F2F1ED;margin-top:clamp(64px,8vw,112px);padding-block:clamp(56px,7vw,96px)}
+.dark section.s,.dark .s{padding-top:0}
+.dark .sh{border-bottom-color:#F2F1ED}
+.dark .sh p,.dark .cap{color:#A09D97}
+.steps5{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.steps5 li{border-top:2px solid #F2F1ED;padding-top:14px;min-width:0}
+.steps5 li:last-child{border-top-color:var(--flag-red)}
+.steps5 .st{font:500 11px var(--f-mono);letter-spacing:.16em;color:var(--flag-red)}
+.steps5 b{display:block;font:800 17px/1.45 "Noto Sans JP",sans-serif;margin:6px 0 6px}
+.steps5 span.d{display:block;color:#A09D97;font-size:13px}
+
+/* result */
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:stretch}
+.res .ph{margin:0;min-height:360px}
+.res .ph img{display:block;width:100%;height:100%;object-fit:cover}
+.proof .cell.gain .v{color:var(--flag-red)}
+.proof{align-content:start}
+
+/* coach (dark) */
+.coach2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,64px);align-items:center}
+.coach2 .nm{font:900 clamp(56px,8vw,120px)/.88 var(--f-display);letter-spacing:-.02em;text-transform:uppercase;margin:10px 0 18px}
+.coach2 .role{color:#A09D97;margin:0}
+.facts{margin:0;border-top:1px solid #3a3936}
+.facts div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:6px 20px;padding-block:14px;border-bottom:1px solid #3a3936}
+.facts dt{font:900 18px/1.3 var(--f-display);letter-spacing:.01em;text-transform:uppercase}
+.facts dd{margin:0;color:#D6D4CF}
+.facts dd ol{margin:0;padding:0;list-style:none;display:grid;gap:2px}
+
+/* plans */
+.std{text-align:center;padding-block:clamp(8px,2vw,24px) clamp(36px,5vw,64px)}
+.std .yen{font:900 clamp(72px,14vw,200px)/.9 var(--f-display);letter-spacing:-.04em;margin:10px 0 12px;font-variant-numeric:tabular-nums}
+.cmp{overflow-x:auto}
+.cmp table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+.cmp th,.cmp td{padding:12px 14px;border-bottom:1px solid var(--rule);text-align:center;vertical-align:middle}
+.cmp th:first-child,.cmp td:first-child{text-align:left}
+.cmp thead th{background:var(--tint2);font:800 12px var(--f-sans);letter-spacing:.08em}
+.cmp thead th.p{color:var(--flag-red)}
+.cmp td.sub{padding-left:32px;color:var(--ink2)}
+.cmp tfoot td{border-bottom:0;padding-top:20px}
+.cmp tfoot b{font:900 clamp(24px,3vw,36px)/1 var(--f-display);letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cmp tfoot .p b{color:var(--flag-red)}
+.cmp .lim{display:inline-block;margin-top:6px;font:700 11px var(--f-sans);background:var(--flag-red);color:#fff;padding:3px 8px}
+
+/* who */
+.who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.who div{background:var(--tint);padding:20px;display:flex;gap:18px;align-items:center;min-width:0}
+.who b{font:900 40px/1 var(--f-display);color:var(--flag-red);flex:none}
+.who p{margin:0;font:800 17px/1.5 "Noto Sans JP",sans-serif}
+
+/* start */
+.start{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.start li{background:var(--tint);padding:20px 18px 22px;min-height:240px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-width:0}
+.start .n{font:900 64px/1 var(--f-display);letter-spacing:-.03em}
+.start li:last-child .n{color:var(--flag-red)}
+.start b{display:block;font:800 18px/1.4 "Noto Sans JP",sans-serif;margin-bottom:6px}
+.start p{margin:0;color:var(--ink2);font-size:14px}
+
+@media (max-width:1000px){
+  .prob{grid-template-columns:1fr}
+  .arrow{transform:rotate(90deg)}
+  .steps5{grid-template-columns:1fr 1fr 1fr}
+  .cycle{grid-template-columns:1fr 1fr}
+  .coach2,.res,.split{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  .steps5,.cycle,.who,.start{grid-template-columns:1fr}
+  .start li{min-height:0}
+  .split .ph,.res .ph{min-height:0;aspect-ratio:4/5}
+  .facts div{grid-template-columns:1fr}
+  .cmp table{min-width:0;font-size:12px}
+  .cmp th,.cmp td{padding:10px 6px}
+  .cmp td.sub{padding-left:14px}
+  .svhead .mtitle{font-size:clamp(34px,11vw,60px)}
+}
 </style>
 </head>
 <body>
@@ -307,9 +439,10 @@ a.apply{display:inline-block}
   <div class="util">
     <nav class="main caps" aria-label="メイン">
       <a href="#membership">Membership</a>
+      <a href="#services">Services</a>
       <a href="#plans">Plans</a>
       <a href="#coach">Coach</a>
-      <a href="#news">News</a>
+      <a href="#start">Start</a>
     </nav>
     <a class="apply caps" href="https://ig.me/m/neolab.boda_" target="_blank" rel="noopener">無料ヒアリング</a>
   </div>
@@ -319,7 +452,7 @@ a.apply{display:inline-block}
   <section class="hero" aria-labelledby="hero-h">
     <div class="hero-in g">
       <div>
-        <p class="label">2026 · Bridge Membership</p>
+        <p class="label">New · Subscription service 2026</p>
         <p class="brand" aria-hidden="true">Be the<br>Bridge</p>
         <p class="kake"><b lang="ja">BE THE BRIDGE — 架け橋になる</b><span lang="ja">日本の野球と世界をつなぐ。</span></p>
         <h1 id="hero-h" lang="en"><span>Failure doesn&rsquo;t define you.</span><span>What you do <em>next</em> does.</span></h1>
@@ -331,23 +464,64 @@ a.apply{display:inline-block}
       </div>
     </div>
     <svg class="span" id="span" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax meet" role="img" aria-label="架け橋：ページを横切る吊り橋"></svg>
-    <div class="ticker g label" style="position:relative;z-index:1"><span>Bridge Membership · 全国出張</span><span>NPB · KBO · NASM-PES · Rapsodo</span><span>@neolab.boda_</span></div>
+    <div class="ticker g label" style="position:relative;z-index:1"><span>bethebridge.jp</span><span>NPB · KBO · NASM-PES · Rapsodo</span><span>Instagram / TikTok @neolab.boda_</span></div>
   </section>
 
   <section class="s g" id="membership" aria-labelledby="mb-h">
-    <div class="sh"><div><span class="idx">01</span><h2 id="mb-h">Bridge Membership</h2></div><p>月額制のトータルサポート</p></div>
-    <div class="mlead">
-      <h3>点の指導を、<br><em>線</em>の成長に。</h3>
-      <p>ひとつの場所ですべてが揃う、唯一無二の空間をつくる。</p>
+    <div class="split">
+      <div class="intro2">
+        <p class="kick">01 · New · Subscription service 2026</p>
+        <h2 class="mtitle" id="mb-h">Bridge<br>Membership</h2>
+        <p class="sub2">投手としての成長を、ひとつの月額で。</p>
+        <ul class="chips"><li>対面</li><li>オンライン</li><li>メニュー作成</li><li>進路サポート</li></ul>
+        <div class="btns"><a class="btn ink" href="https://ig.me/m/neolab.boda_" target="_blank" rel="noopener">まずは無料ヒアリングから</a><a class="btn line" href="#plans">料金を見る</a></div>
+      </div>
+      <figure class="ph"><img src="media/team.jpg" alt="グラウンドで投手・打者・捕手が実戦形式で練習している様子" loading="lazy" width="1182" height="1600"></figure>
+    </div>
+  </section>
+
+  <section class="s g" id="problem" aria-labelledby="pr-h">
+    <div class="sh"><div><span class="idx">02</span><h2 id="pr-h">The Problem</h2></div><p>日本の野球アカデミーの課題</p></div>
+    <p class="bigline">成長に必要なものが、<em>バラバラの場所</em>にある。</p>
+    <div class="prob">
+      <div>
+        <p class="label muted" style="margin:0 0 8px">Japan · いま（それぞれ別の場所）</p>
+        <ul class="bill">
+          <li><span>技術指導</span><span>月額 ¥ ？</span></li>
+          <li><span>トレーニング</span><span>月額 ¥ ？</span></li>
+          <li><span>コンディショニング</span><span>月額 ¥ ？</span></li>
+          <li><span>進路指導</span><span>月額 ¥ ？</span></li>
+          <li class="sum"><span>合計で、毎月いくら？</span><span>¥ ？？？</span></li>
+        </ul>
+      </div>
+      <div class="arrow" aria-hidden="true">→</div>
+      <div class="usa">
+        <p class="label muted" style="margin:0">USA · One academy</p>
+        <h3>ひとつのアカデミーで、すべてが完結する。</h3>
+        <p class="cap">技術指導 · トレーニング · コンディショニング · 進路指導</p>
+      </div>
+    </div>
+    <div class="story">
+      <p class="cap">コーチの実体験：大学生の頃、技術指導・オンライン指導・オンラインサロンを合わせて、毎月5万円以上かかっていました。だから——</p>
+      <p class="bigline" style="font-size:clamp(20px,2.6vw,32px)">ひとつの場所ですべてが揃う、<em>唯一無二の空間</em>をつくる。</p>
+    </div>
+  </section>
+
+  <section class="s g" id="services" aria-labelledby="sv-h">
+    <div class="sh"><div><span class="idx">03</span><h2 id="sv-h">6 Services</h2></div><p>メンバーシップに含まれるもの</p></div>
+    <div class="svhead">
+      <p class="kick">Introducing</p>
+      <p class="mtitle" aria-hidden="true">Bridge Membership</p>
+      <p class="bigline">点の指導を、<em>線</em>の成長に。</p>
+      <p class="cap">6つのサポートを、ひとつの月額で。学生でも気軽に入れるコミュニティへ。</p>
     </div>
     <ol class="svc" aria-label="6つのサービス">
-      <li><div class="no">01<span class="label">On-site</span></div><h4>対面レッスン</h4><p>コーチが選手の近くへ出向き、ラプソードのデータをもとにピッチデザインを作成。対面で技術を指導します。</p></li>
-      <li><div class="no">02<span class="label">Online</span></div><h4>オンラインレッスン</h4><p>メッセンジャーやGoogle Meetで、技術指導・ドリルの解説・今後のプランづくりを行います。</p></li>
-      <li><div class="no">03<span class="label">Meeting</span></div><h4>オンラインミーティング</h4><p>月ごとの振り返りと次の目標、現状の課題を整理し、進む方向を明確にします。</p></li>
-      <li><div class="no">04<span class="label">Training</span></div><h4>トレーニングメニュー作成</h4><p>出力が上がってもケガをしないための体づくりまで考えたメニューを作ります。</p></li>
-      <li><div class="no">05<span class="label">Conditioning</span></div><h4>コンディショニングメニュー作成</h4><p>選手一人ひとりの状態に合わせたコンディショニングメニューを作ります。</p></li>
-      <li><div class="no">06<span class="label">Career</span></div><h4>進路サポート</h4>
-        <ul><li>進路の相談</li><li>スカウトへの進言</li><li>社会人野球への推薦</li><li>独立リーグへの推薦</li><li>海外エージェントを通じた海外チームへの契約推薦</li></ul></li>
+      <li><span class="no">01 · In person</span><h4>対面レッスン</h4><p>コーチが選手の近くへ出向き、ラプソードのデータをもとにピッチデザインを作成。対面で技術指導を行います。</p></li>
+      <li><span class="no">02 · Online</span><h4>オンラインレッスン</h4><p>メッセンジャーやGoogle Meetで、技術指導・ドリルの解説・今後のプランづくりをオンラインで行います。</p></li>
+      <li><span class="no">03 · Meeting</span><h4>オンラインミーティング</h4><p>月ごとの振り返りと次の目標、現状の課題を整理し、進むべき方向を明確にします。</p></li>
+      <li><span class="no">04 · Training</span><h4>トレーニングメニュー作成</h4><p>球速と投球に直結する、あなた専用の筋力・動きづくり。出力が上がってもケガをしないための体づくりまで。</p></li>
+      <li><span class="no">05 · Conditioning</span><h4>コンディショニングメニュー作成</h4><p>ケガを防ぎ、投げ続けられる体を保つためのケア。</p></li>
+      <li><span class="no">06 · Career</span><h4>進路サポート</h4><p>相談から、スカウトへの進言、国内外のチームへの推薦まで。</p></li>
     </ol>
     <div class="film">
       <figure class="clip"><video muted loop playsinline preload="none" poster="media/mechanics.jpg" data-src="media/mechanics.mp4" aria-label="投球フォームの指導"></video><figcaption><span>投球フォームの分析</span><span class="label">Mechanics</span></figcaption></figure>
@@ -357,103 +531,118 @@ a.apply{display:inline-block}
     </div>
   </section>
 
+  <section class="s g" id="how" aria-labelledby="how-h">
+    <div class="sh"><div><span class="idx">04</span><h2 id="how-h">How it works</h2></div><p>6つが、毎月ひとつのサイクルで回る</p></div>
+    <p class="bigline">見る → 設計する → 実践する → 振り返る。<br>この繰り返しが、成長を<em>線</em>にする。</p>
+    <ol class="cycle">
+      <li><span class="st">STEP 1</span><b>見る</b><span class="d">対面レッスン<br>オンラインレッスン</span></li>
+      <li><span class="st">STEP 2</span><b>設計する</b><span class="d">トレーニングメニュー<br>コンディショニングメニュー</span></li>
+      <li><span class="st">STEP 3</span><b>実践する</b><span class="d">毎日の練習を<br>メニューどおりに</span></li>
+      <li><span class="st">STEP 4</span><b>振り返る</b><span class="d">オンラインミーティングで<br>変化を確認 → 次の月へ</span></li>
+    </ol>
+    <p class="long"><span class="label">Long term</span><span>進路サポートは、このサイクル全体を通して“その先”まで伴走します。</span></p>
+  </section>
+
+  <div class="dark">
+    <section class="s g" id="career" aria-labelledby="ca-h">
+      <div class="sh"><div><span class="idx">05</span><h2 id="ca-h">Career Support</h2></div><p>06 進路サポート</p></div>
+      <p class="bigline">相談で終わらない。<br>次の舞台へ、<em>つなぐ</em>ところまで。</p>
+      <ol class="steps5">
+        <li><span class="st">01</span><b>進路相談</b><span class="d">どの道に進むか、いつ何を準備するかを一緒に考えます。</span></li>
+        <li><span class="st">02</span><b>スカウトへの進言</b><span class="d">選手の強みと成長を、コーチの言葉でスカウトに伝えます。</span></li>
+        <li><span class="st">03</span><b>社会人野球への推薦</b><span class="d">社会人野球のチームで野球を続けるための推薦を行います。</span></li>
+        <li><span class="st">04</span><b>独立リーグへの推薦</b><span class="d">独立リーグの球団へ、プロを目指す挑戦の場をつなぎます。</span></li>
+        <li><span class="st">05</span><b>海外チームへの契約推薦</b><span class="d">海外エージェントを通じて、海外チームとの契約を推薦します。</span></li>
+      </ol>
+      <p class="cap" style="margin-top:24px">進路サポートは、STANDARD・PREMIUMのどちらにも同じ内容で含まれています。</p>
+    </section>
+  </div>
+
+  <section class="s g" id="result" aria-labelledby="rs-h">
+    <div class="sh"><div><span class="idx">06</span><h2 id="rs-h">Result</h2></div><p>実際の指導事例</p></div>
+    <div class="res">
+      <div class="proof" aria-label="指導事例">
+        <div class="cell"><div class="label muted">Before</div><div class="v">135<small>km/h</small></div></div>
+        <div class="cell"><div class="label muted">After</div><div class="v">150<small>km/h</small></div></div>
+        <div class="cell gain"><div class="label">Gain</div><div class="v">+15<small>km/h</small></div></div>
+        <p class="note">本人の同意を得て、数字だけを紹介しています。</p>
+      </div>
+      <figure class="ph"><img src="media/field.jpg" alt="実戦形式の投球練習" loading="lazy" width="1182" height="1600"></figure>
+    </div>
+  </section>
+
+  <div class="dark">
+    <section class="s g" id="coach" aria-labelledby="co-h">
+      <div class="sh"><div><span class="idx">07</span><h2 id="co-h">Coach</h2></div><p>あなたを担当するコーチ</p></div>
+      <div class="coach2">
+        <div>
+          <p class="kick">Pitching coach · Japan</p>
+          <p class="nm">Yudai<br>Boda</p>
+          <p class="role">BE THE BRIDGE 代表</p>
+        </div>
+        <dl class="facts">
+          <div><dt>Career</dt><dd><ol><li>世田谷西シニア</li><li>桐光学園高校</li><li>明治学院大学</li><li>Beimel Elite Athletics（アメリカ・ロサンゼルス）</li><li>NEOLAB 野球アカデミー</li></ol></dd></div>
+          <div><dt>NPB · KBO</dt><dd>NPB・KBOの選手の指導経験</dd></div>
+          <div><dt>NASM-PES</dt><dd>米国NASMのパフォーマンス向上スペシャリスト資格</dd></div>
+          <div><dt>Partners</dt><dd>韓国や海外の複数のアカデミーと提携済み</dd></div>
+        </dl>
+      </div>
+    </section>
+  </div>
+
   <section class="s g" id="plans" aria-labelledby="pl-h">
-    <div class="sh"><div><span class="idx">02</span><h2 id="pl-h">Plans</h2></div><p>料金プラン · 税込</p></div>
-    <div class="plans2">
-      <article class="plan">
-        <div class="top"><span class="nm">Standard</span></div>
-        <div class="fee"><span class="per">月額</span><b>10,500</b><span class="yen">円</span><span class="tax">（税込）</span></div>
-        <dl>
-          <div><dt>対面レッスン</dt><dd>月1回〜最大2回</dd></div>
-          <div><dt>オンラインレッスン</dt><dd>上限なし</dd></div>
-          <div><dt>オンラインミーティング</dt><dd>上限なし</dd></div>
-          <div><dt>メニュー作成</dt><dd>トレーニング・コンディショニング 込み</dd></div>
-          <div><dt>進路サポート</dt><dd>込み</dd></div>
-        </dl>
-        <div class="go"><a class="btn line" href="https://ig.me/m/neolab.boda_" target="_blank" rel="noopener">まずは無料ヒアリングから</a></div>
-      </article>
-      <article class="plan pre">
-        <div class="top"><span class="nm">Premium</span><span class="tag">毎月10名限定</span></div>
-        <div class="fee"><span class="per">月額</span><b>19,800</b><span class="yen">円</span><span class="tax">（税込）</span></div>
-        <dl>
-          <div><dt>対面レッスン</dt><dd><b>上限なし</b></dd></div>
-          <div><dt>対面の予約</dt><dd>優先して先に確定</dd></div>
-          <div><dt>対面が取れない週</dt><dd>ライブのオンライン指導に振替</dd></div>
-          <div><dt>オンラインの返信</dt><dd>優先して返信</dd></div>
-          <div><dt>そのほか</dt><dd>STANDARDの内容をすべて含みます</dd></div>
-        </dl>
-        <div class="go"><a class="btn ink" href="https://ig.me/m/neolab.boda_" target="_blank" rel="noopener">まずは無料ヒアリングから</a></div>
-      </article>
+    <div class="sh"><div><span class="idx">08</span><h2 id="pl-h">Plans</h2></div><p>2つのプラン</p></div>
+    <div class="std">
+      <p class="kick">Standard plan</p>
+      <p class="bigline" style="font-size:clamp(20px,2.4vw,30px)">6つのサポートが、すべて入って。</p>
+      <p class="yen">¥10,500</p>
+      <p class="cap">月額（税込） · 1日あたり約350円</p>
     </div>
-    <div class="pnotes">
-      <div class="pnote"><div><b>出張は全国どこでも。</b><span>交通費はコーチが負担します。選手のご負担は施設利用料のみです。</span></div></div>
-      <div class="pnote"><div><b>PREMIUMは毎月10名限定。</b><span>対面の予約を優先して確定できるよう、人数を限っています。</span></div></div>
+    <div class="cmp">
+      <table>
+        <thead><tr><th scope="col">サービス</th><th scope="col">STANDARD</th><th scope="col" class="p">PREMIUM</th></tr></thead>
+        <tbody>
+          <tr><td>01 対面レッスン（出張）</td><td>月1回〜最大2回</td><td>上限なし</td></tr>
+          <tr><td class="sub">対面の予約</td><td>PREMIUMのあとに確定</td><td>優先して先に確定</td></tr>
+          <tr><td class="sub">対面が取れない週</td><td>—</td><td>ライブのオンライン指導に振替</td></tr>
+          <tr><td>02 オンラインレッスン</td><td>上限なし・順次返信</td><td>上限なし・優先して返信</td></tr>
+          <tr><td>03 オンラインミーティング</td><td>上限なし</td><td>上限なし</td></tr>
+          <tr><td>04 トレーニングメニュー作成</td><td>含む</td><td>含む</td></tr>
+          <tr><td>05 コンディショニングメニュー作成</td><td>含む</td><td>含む</td></tr>
+          <tr><td>06 進路サポート</td><td>相談・推薦まで</td><td>相談・推薦まで</td></tr>
+        </tbody>
+        <tfoot><tr><td>月額（税込）</td><td><b>¥10,500</b></td><td class="p"><b>¥19,800</b><br><span class="lim">毎月10名限定</span></td></tr></tfoot>
+      </table>
     </div>
+    <p class="cap" style="margin-top:16px">STANDARDの対面は月1回を保証し、2回目は日程に合わせて調整。PREMIUMは毎月10名限定。出張は全国どこでも交通費はコーチ負担（施設利用料のみ選手負担）。</p>
+  </section>
+
+  <section class="s g" id="for" aria-labelledby="for-h">
+    <div class="sh"><div><span class="idx">09</span><h2 id="for-h">Who it's for</h2></div><p>こんな人に</p></div>
+    <div class="who">
+      <div><b>A</b><p>球速を上げたい選手</p></div>
+      <div><b>B</b><p>ケガからの復帰を目指す選手</p></div>
+      <div><b>C</b><p>子どもに故障なく成長してほしい保護者</p></div>
+      <div><b>D</b><p>チームのレベルアップを目指す指導者</p></div>
+    </div>
+    <p class="cap" style="margin-top:16px">小中学生は、球速よりも正しいフォームと故障予防を中心に指導します。</p>
+  </section>
+
+  <section class="s g" id="start" aria-labelledby="st-h">
+    <div class="sh"><div><span class="idx">10</span><h2 id="st-h">How to start</h2></div><p>はじめ方</p></div>
+    <ol class="start">
+      <li><span class="n">01</span><div><b>無料ヒアリング</b><p>今の課題と目標、進みたい道を伺います。費用はかかりません。</p></div></li>
+      <li><span class="n">02</span><div><b>プランを選ぶ</b><p>クレジットカードを登録するだけ。翌月からは毎月自動でお支払い。</p></div></li>
+      <li><span class="n">03</span><div><b>初回の計測・分析</b><p>コーチがあなたの近くへ伺い、現状を測って最初の1か月のメニューを作ります。</p></div></li>
+    </ol>
     <div class="hear">
-      <div><p class="label">Free hearing</p><h3>まずは無料ヒアリングから。</h3><p>いまの課題と目標をうかがい、合うプランを一緒に考えます。InstagramのDMでご連絡ください。</p></div>
+      <div><p class="label">Free hearing</p><h3>まずは無料ヒアリングから。</h3><p>InstagramのDMでご連絡ください。</p></div>
       <a class="btn red" href="https://ig.me/m/neolab.boda_" target="_blank" rel="noopener">無料ヒアリングを申し込む</a>
     </div>
   </section>
 
-  <section class="s g" id="coach" aria-labelledby="co-h">
-    <div class="sh"><div><span class="idx">03</span><h2 id="co-h">Coach</h2></div><p>コーチ紹介 · Yudai Boda</p></div>
-    <div class="coach">
-      <div class="portrait" aria-hidden="true">
-        <span class="dot"></span><span class="label tl">Pitching coach · Japan</span>
-        <span class="en">Yudai Boda</span>
-      </div>
-      <div class="cwrap">
-        <div>
-          <h3>Career · 経歴</h3>
-          <ol class="career">
-            <li><div><b>世田谷西シニア</b></div></li>
-            <li><div><b>桐光学園高校</b></div></li>
-            <li><div><b>明治学院大学</b></div></li>
-            <li><div><b>Beimel Elite Athletics</b><span>アメリカ・ロサンゼルス</span></div></li>
-            <li class="now"><div><b>NEOLAB 野球アカデミー</b></div></li>
-          </ol>
-        </div>
-        <div>
-          <h3>Credentials · 資格・実績</h3>
-          <div class="creds3">
-            <div class="cred"><b>NPB · KBO</b><p>NPB・KBOの選手の指導経験</p></div>
-            <div class="cred"><b>NASM-PES</b><p>米国NASMのパフォーマンス向上スペシャリスト資格</p></div>
-            <div class="cred"><b>Partners</b><p>韓国や海外の複数のアカデミーと提携済み</p></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="s g" id="for" aria-labelledby="for-h">
-    <div class="sh"><div><span class="idx">04</span><h2 id="for-h">Who it's for</h2></div><p>こんな人に</p></div>
-    <div class="grid4">
-      <div class="tile"><span class="label">A</span><p>球速を上げたい選手</p></div>
-      <div class="tile"><span class="label">B</span><p>ケガからの復帰を目指す選手</p></div>
-      <div class="tile"><span class="label">C</span><p>子どもに故障なく成長してほしい保護者</p></div>
-      <div class="tile"><span class="label">D</span><p>チームのレベルアップを目指す指導者</p></div>
-    </div>
-  </section>
-
-  <section class="s g" id="how" aria-labelledby="how-h">
-    <div class="sh"><div><span class="idx">05</span><h2 id="how-h">How it works</h2></div><p>はじめるまでの流れ</p></div>
-    <ol class="steps">
-      <li>InstagramのDMから、無料ヒアリングを申し込みます。</li>
-      <li>いまの課題と目標をうかがい、STANDARDかPREMIUMかを一緒に決めます。</li>
-      <li>対面とオンラインで、毎月の成長に伴走します。</li>
-    </ol>
-  </section>
-
-  <section class="s g" id="news" aria-labelledby="nw-h">
-    <div class="sh"><div><span class="idx">06</span><h2 id="nw-h">News</h2></div><p>お知らせ</p></div>
-    <ul class="news">
-      <li><a href="#membership"><time datetime="2026-12">2026.12</time><span class="tag">Membership</span><span class="t">BRIDGE MEMBERSHIP 無料ヒアリングの受付を開始</span><span class="arr" aria-hidden="true">→</span></a></li>
-      <li><a href="#top"><time datetime="2026-10">2026.10</time><span class="tag">Brand</span><span class="t">BE THE BRIDGE ホームページ公開</span><span class="arr" aria-hidden="true">→</span></a></li>
-    </ul>
-  </section>
-
   <section class="s g" id="follow" aria-labelledby="fo-h">
-    <div class="sh"><div><span class="idx">07</span><h2 id="fo-h">Follow</h2></div><p>無料のドリル動画</p></div>
+    <div class="sh"><div><span class="idx">11</span><h2 id="fo-h">Follow</h2></div><p>無料のドリル動画</p></div>
     <div class="follow">
       <p class="lead">球速アップのドリルと指導事例を、TikTokとInstagramで公開しています。</p>
       <a class="soc" href="https://www.instagram.com/neolab.boda_/" target="_blank" rel="noopener"><span class="h"><span>01</span><span>↗</span></span><span><span class="nm">Instagram</span><span class="h" style="margin-top:12px"><span>@neolab.boda_</span></span></span></a>
@@ -468,8 +657,8 @@ a.apply{display:inline-block}
       <a class="mark" href="#top" aria-label="BE THE BRIDGE"><span class="flag" role="img" aria-label="日の丸"></span><span class="wordmark">BE THE BRIDGE</span></a>
       <p style="margin:14px 0 0;max-width:30em">日本と世界の野球をつなぐブランド。運営：Yudai Boda。</p>
     </div>
-    <div><h4 class="caps">Membership</h4><ul><li><a href="#membership">サービス内容</a></li><li><a href="#plans">料金プラン</a></li><li><a href="#how">はじめるまでの流れ</a></li><li><a href="https://ig.me/m/neolab.boda_" target="_blank" rel="noopener">無料ヒアリング</a></li></ul></div>
-    <div><h4 class="caps">Info</h4><ul><li><a href="#news">News</a></li><li><a href="#coach">Coach</a></li><li><a href="legal.html#ja">特定商取引法の表記・返金</a></li><li><a href="https://billing.stripe.com/p/login/14A14o9NEciQfGH9KTfw400" target="_blank" rel="noopener">サブスクの管理</a></li></ul></div>
+    <div><h4 class="caps">Membership</h4><ul><li><a href="#membership">サービス内容</a></li><li><a href="#plans">料金プラン</a></li><li><a href="#start">はじめ方</a></li><li><a href="https://ig.me/m/neolab.boda_" target="_blank" rel="noopener">無料ヒアリング</a></li></ul></div>
+    <div><h4 class="caps">Info</h4><ul><li><a href="#coach">Coach</a></li><li><a href="legal.html#ja">特定商取引法の表記・返金</a></li><li><a href="https://billing.stripe.com/p/login/14A14o9NEciQfGH9KTfw400" target="_blank" rel="noopener">サブスクの管理</a></li></ul></div>
     <div><h4 class="caps">Social</h4><ul><li><a href="https://www.instagram.com/neolab.boda_/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.tiktok.com/@neolab.boda_" target="_blank" rel="noopener">TikTok</a></li><li>@neolab.boda_</li></ul></div>
   </div>
   <div class="g" aria-hidden="true"><div class="fbig">Be the Bridge</div></div>
