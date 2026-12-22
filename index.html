@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow"><!-- hidden from search engines until Yudai goes independent; remove this line to make the site searchable -->
 <style>*,*::before,*::after{box-sizing:border-box}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>BE THE BRIDGE | BRIDGE MEMBERSHIP</title>
-<meta name="claude:search" content="A Japanese-language homepage for a baseball coaching brand, BE THE BRIDGE. It presents a monthly membership with six coaching services, two plans with prices, a coach profile and contact via a free hearing. White page with heavy black English headings, a red suspension bridge in the hero and training video clips.">
+<meta name="claude:search" content="A Japanese-language homepage for a baseball coaching brand, BE THE BRIDGE. It presents a monthly membership with six coaching services, two plans with prices, a coach profile and contact via a free hearing. White page with heavy black English headings, coaching footage running behind the hero as a misty filmstrip, a red suspension bridge below it and training video clips.">
 <meta name="description" content="BE THE BRIDGE（Yudai Boda）の月額制トータルサポート「BRIDGE MEMBERSHIP」。対面・オンラインレッスン、メニュー作成、進路サポートまで。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +17,7 @@
   --paper:#FFFFFF; --sumi:#111111; --ink2:#6B6966; --rule:#E4E2DE; --tint:#F3F2EF; --tint2:#E9E8E4;
   --flag-white:#FFFFFF; --flag-red:#BC002D;
   --night:#EEF0EF; --on-night:#111111; --night-2:#6B6E6C; --night-rule:#D6D9D7;
-  --haze-top:#F9FAF9; --haze-mid:#E6EAE9; --haze-fog:rgba(255,255,255,.75);
+  --wash:255,255,255; --haze-top:#F9FAF9; --haze-mid:#E6EAE9; --haze-fog:rgba(255,255,255,.75);
   --f-display:"Archivo","Helvetica Neue",Arial,system-ui,sans-serif;
   --f-sans:"Noto Sans JP",system-ui,-apple-system,"Segoe UI",sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -26,11 +26,11 @@
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --paper:#0B0B0B; --sumi:#EEEDE9; --ink2:#A09D97; --rule:#262523; --tint:#161615; --tint2:#1E1E1C;
   --night:#141413; --on-night:#F2F1ED; --night-2:#A09D97; --night-rule:#2E2D2B;
-  --haze-top:#1A1B1B; --haze-mid:#121313; --haze-fog:rgba(30,32,32,.7); color-scheme:dark}}
+  --wash:11,11,11; --haze-top:#1A1B1B; --haze-mid:#121313; --haze-fog:rgba(30,32,32,.7); color-scheme:dark}}
 :root[data-theme="dark"]{
   --paper:#0B0B0B; --sumi:#EEEDE9; --ink2:#A09D97; --rule:#262523; --tint:#161615; --tint2:#1E1E1C;
   --night:#141413; --on-night:#F2F1ED; --night-2:#A09D97; --night-rule:#2E2D2B;
-  --haze-top:#1A1B1B; --haze-mid:#121313; --haze-fog:rgba(30,32,32,.7); color-scheme:dark}
+  --wash:11,11,11; --haze-top:#1A1B1B; --haze-mid:#121313; --haze-fog:rgba(30,32,32,.7); color-scheme:dark}
 
 html{scroll-behavior:smooth;scroll-padding-top:110px}
 body{background:var(--paper);color:var(--sumi);font-family:var(--f-sans);font-size:15px;line-height:1.75;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -56,7 +56,7 @@ nav.main a:hover,.util a.u:hover{border-bottom-color:currentColor}
 /* hero */
 .hero{background:linear-gradient(180deg,var(--haze-top) 0%,var(--haze-mid) 62%,var(--night) 100%);color:var(--on-night);position:relative;overflow:hidden;isolation:isolate}
 /* haze: soft fog banks drifting across the hero, over the bridge, under the type */
-.hero::before,.hero::after{content:"";position:absolute;left:-20%;right:-20%;pointer-events:none;z-index:0;filter:blur(40px)}
+.hero::before,.hero::after{content:"";position:absolute;left:-20%;right:-20%;pointer-events:none;z-index:1;filter:blur(40px)}
 .hero::before{top:8%;height:46%;background:radial-gradient(60% 50% at 30% 50%,var(--haze-fog),transparent 70%),radial-gradient(40% 40% at 78% 40%,var(--haze-fog),transparent 70%)}
 .hero::after{bottom:12%;height:34%;background:radial-gradient(55% 60% at 65% 60%,var(--haze-fog),transparent 72%),radial-gradient(35% 50% at 15% 50%,var(--haze-fog),transparent 70%)}
 @media (prefers-reduced-motion:no-preference){
@@ -64,8 +64,9 @@ nav.main a:hover,.util a.u:hover{border-bottom-color:currentColor}
   .hero::after{animation:drift 46s ease-in-out infinite alternate-reverse}
   @keyframes drift{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
 }
-.hero-in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end;padding-block:clamp(48px,8vw,112px) calc(var(--bridge-h,300px) + 24px)}
+.hero-in{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end;padding-block:clamp(48px,8vw,112px) calc(var(--bridge-h,300px) + 24px)}
 .hero-in>*{min-width:0}
+
 .hero .label{color:var(--night-2);margin:0 0 clamp(20px,3vw,36px)}
 .brand{font:900 clamp(60px,13.2vw,208px)/.84 var(--f-display);letter-spacing:-.035em;text-transform:uppercase;margin:0}
 .kake{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin:clamp(18px,2.4vw,30px) 0 0;padding-top:16px;border-top:1px solid var(--night-rule)}
@@ -85,7 +86,7 @@ nav.main a:hover,.util a.u:hover{border-bottom-color:currentColor}
 .btn.ink{background:var(--sumi);border-color:var(--sumi);color:var(--paper)}
 .btn.line:hover{background:var(--sumi);color:var(--paper)}
 /* the bridge: a suspension bridge silhouette spanning the hero, drawn behind the type (geometry built in JS, 1 SVG unit = 1 CSS px) */
-.span{position:absolute;left:0;right:0;bottom:0;width:100%;max-width:100%;z-index:0;pointer-events:none;overflow:visible}
+.span{position:absolute;left:0;right:0;bottom:0;width:100%;max-width:100%;z-index:1;pointer-events:none;overflow:visible}
 .span{-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,.85) 55%,#000 80%);mask-image:linear-gradient(180deg,rgba(0,0,0,.25) 0%,rgba(0,0,0,.85) 55%,#000 80%)}
 .span *{vector-effect:non-scaling-stroke;fill:none}
 .span .tw{stroke:var(--flag-red);stroke-width:3;stroke-linecap:square}
@@ -106,6 +107,26 @@ nav.main a:hover,.util a.u:hover{border-bottom-color:currentColor}
   .span:not(.still) .water{animation:fade 1.4s .2s ease-out both}
   @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
   @keyframes fade{from{opacity:0}to{opacity:1}}
+}
+/* footage: coaching clips run behind the hero and dissolve into the white mist where the type sits.
+   phone = one clip across the top, type below it on the mist; desktop = a three-clip filmstrip on the right, one screen tall. */
+.reel{position:absolute;left:0;right:0;top:0;height:min(62svh,560px);z-index:0;display:grid;grid-template-columns:1fr;gap:3px;pointer-events:none;
+  -webkit-mask-image:linear-gradient(180deg,#000 45%,rgba(0,0,0,.35) 78%,transparent 100%);mask-image:linear-gradient(180deg,#000 45%,rgba(0,0,0,.35) 78%,transparent 100%)}
+.reel video{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.82) contrast(1.03)}
+.reel .r1,.reel .r3{display:none}
+.wash{display:none}
+.hero .hero-in{padding-top:min(48svh,430px)}
+@media (min-width:900px){
+  .reel{left:42%;height:calc(100svh - 70px);max-height:none;grid-template-columns:repeat(3,1fr);
+    -webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,#000 70%,transparent 100%)}
+  .reel .r1,.reel .r3{display:block}
+  .hero{background:linear-gradient(180deg,rgb(var(--wash)) 0,rgb(var(--wash)) calc(100svh - 170px),var(--haze-mid) calc(100svh + 120px),var(--night) 100%)}
+  .wash{display:block;position:absolute;left:0;right:0;top:0;height:calc(100svh - 70px);z-index:0;pointer-events:none;
+    background:linear-gradient(90deg,rgb(var(--wash)) 42%,rgba(var(--wash),.5) 46%,rgba(var(--wash),.1) 58%,rgba(var(--wash),0) 70%)}
+  .hero .hero-in{padding-top:clamp(40px,5.5vw,88px)}
+  .hero .hero-in>div{max-width:min(600px,40vw)}
+  .hero .brand{font-size:clamp(60px,8vw,136px)}
+  .hero h1{font-size:clamp(28px,3.1vw,50px)}
 }
 .ticker{border-top:1px solid var(--night-rule);display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;padding-block:14px;color:var(--night-2)}
 
@@ -450,6 +471,12 @@ a.apply{display:inline-block}
 
 <main id="top">
   <section class="hero" aria-labelledby="hero-h">
+    <div class="reel" aria-hidden="true">
+      <video class="r1" muted loop playsinline preload="none" poster="media/mechanics.jpg" data-src="media/mechanics.mp4"></video>
+      <video class="r2" muted loop playsinline preload="none" poster="media/hero-field.jpg" data-src="media/hero-field.mp4"></video>
+      <video class="r3" muted loop playsinline preload="none" poster="media/hero-pov.jpg" data-src="media/hero-pov.mp4"></video>
+    </div>
+    <div class="wash" aria-hidden="true"></div>
     <div class="hero-in g">
       <div>
         <p class="label">New · Subscription service 2026</p>
@@ -666,6 +693,13 @@ a.apply{display:inline-block}
 </footer>
 
 <script>
+/* Hero footage: play while the hero is on screen; with reduced motion keep the posters only. */
+(function(){
+  const vids=[...document.querySelectorAll(".reel video[data-src]")]; if(!vids.length) return;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches||!("IntersectionObserver" in window)) return;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;const p=v.play();if(p&&p.catch)p.catch(()=>{})}else if(v.src){v.pause()}}),{threshold:.05});
+  vids.forEach(v=>io.observe(v));
+})();
 /* Training clips: load and play only while on screen; with reduced motion, show the poster and let the viewer press play. */
 (function(){
   const vids=[...document.querySelectorAll(".clip video[data-src]")]; if(!vids.length) return;
